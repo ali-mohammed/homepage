@@ -83,6 +83,8 @@ const randomInProgressProjectImagePlaceholderText = () => {
   return inProgressProjectImagePlaceholderText[randomTextIndex];
 }
 
+// TODO: Ensure the same text and color are not picked twice in a row. The current code does not accomplish this.
+
 const startInProgressProjectImagePlaceholderTextChangeInterval = () => {
   window.setInterval(() => {
     projectCards.forEach(projectCard => {
@@ -92,10 +94,17 @@ const startInProgressProjectImagePlaceholderTextChangeInterval = () => {
       const projectImagePlaceholderText = projectCard.querySelector('.project-image-placeholder-text');
       const projectImagePlaceholderTextContent = projectImagePlaceholderText.textContent;
 
-      let newProjectImagePlaceholderTextContent = null;
+      const projectImagePlaceholder = projectCard.querySelector('.project-image-container');
+      const projectImagePlaceholderColor = getComputedStyle(projectImagePlaceholder).backgroundColor;
+
+      let newProjectImagePlaceholderTextContent = null, newProjectImagePlaceholderColor = null;
 
       while (newProjectImagePlaceholderTextContent === null || newProjectImagePlaceholderTextContent === projectImagePlaceholderTextContent) {
         newProjectImagePlaceholderTextContent = randomInProgressProjectImagePlaceholderText();
+      };
+
+      while (newProjectImagePlaceholderColor === null || newProjectImagePlaceholderColor === projectImagePlaceholderColor) {
+        newProjectImagePlaceholderColor = randomProjectImagePlaceholderColor().colorName;
       };
 
       // Start the exit animation
@@ -105,12 +114,14 @@ const startInProgressProjectImagePlaceholderTextChangeInterval = () => {
 
       window.setTimeout(() => {
         projectImagePlaceholderText.textContent = newProjectImagePlaceholderTextContent;
+        projectImagePlaceholder.style.backgroundColor = newProjectImagePlaceholderColor;
 
         projectImagePlaceholderText.style.transitionTimingFunction = 'ease-out';
+        projectImagePlaceholder.style.transitionTimingFunction = 'ease-out';
 
         // Start the entry animation only after the new text has been inserted.
         projectImagePlaceholderText.style[projectImagePlaceholderTextTransitionProperty] = 1;
-      }, parseFloat(getComputedStyle(projectImagePlaceholderText).getPropertyValue('--transition-duration')));
+      }, parseFloat(getComputedStyle(projectImagePlaceholder).getPropertyValue('--transition-duration')));
     });
   }, 2500);
 }

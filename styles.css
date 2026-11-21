@@ -754,6 +754,11 @@ body > * {
   align-items: center;
 
   padding: 20%;
+
+  /* Transition used by JavaScript while changing placeholder text and color on a periodical basis. Changing placeholder text and color does not occur if the user prefers reduced motion. */
+  --transition-duration: 500ms;
+
+  transition: background-color 500ms ease-in;
 }
 
 .project-image-container:not(:has(.project-image)) > span {
@@ -770,7 +775,6 @@ body > * {
   /* Transition used by JavaScript while changing placeholder text on a periodical basis. Changing placeholder text does not occur if the user prefers reduced motion. */
 
   --transition-property: opacity;
-  --transition-duration: 500ms;
 
   transition-property: var(--transition-property);
   transition-duration: var(--transition-duration);
