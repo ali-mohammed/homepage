@@ -193,6 +193,10 @@ a.icon:has(use[href="#mastodon-logo"]) {
   --original-color: #6364FF;
 }
 
+a.icon:has(use[href="#x-logo"]) {
+  --original-color: #000000;
+}
+
 .inverted-color-scheme a.icon:hover, .inverted-color-scheme a.icon:focus-visible {
   color: var(--brand-color-secondary-alt);
   outline-color: inherit;
