@@ -161,8 +161,35 @@ a:not(.icon, .icon-with-text) {
   color: inherit;
 }
 
-a:hover, a:not(.icon, .icon-with-text):focus-visible {
+a:hover {
   text-decoration: underline;
+}
+
+a:not(#author-name > a):focus-visible {
+  outline: 2px solid currentColor;
+}
+
+.link-button {
+  appearance: none;
+
+  border: none;
+  padding: 0;
+
+  text-decoration: underline;
+
+  background-color: transparent;
+  color: var(--brand-color-primary-alt);
+
+  cursor: pointer;
+}
+
+.underlined:hover {
+  text-decoration: none;
+}
+
+.underlined:focus-visible {
+  outline: 0.2rem solid currentColor;
+  outline-offset: 0.3rem;
 }
 
 a.icon {
@@ -222,29 +249,6 @@ a[target="_blank"] {
 a[target="_blank"] svg[aria-label="opens in a new tab"] {
   /* An SVG with a width of `1em` happens to look appropriately sized relative to the link text at any given viewport width. */
   width: 1em;
-}
-
-.link-button {
-  appearance: none;
-
-  border: none;
-  padding: 0;
-
-  text-decoration: underline;
-
-  background-color: transparent;
-  color: var(--brand-color-primary-alt);
-
-  cursor: pointer;
-}
-
-.underlined:hover {
-  text-decoration: none;
-}
-
-.underlined:focus-visible {
-  outline: 0.2rem solid currentColor;
-  outline-offset: 0.3rem;
 }
 
 abbr {
